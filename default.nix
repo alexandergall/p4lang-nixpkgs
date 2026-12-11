@@ -25,6 +25,7 @@ let
       bmv2 = self.callPackage ./bmv2 {};
       PI = self.callPackage ./PI {};
       p4runtime-py = self.callPackage ./p4runtime-py {};
+      p4runtime = self.callPackage ./p4runtime {};
       ptf = self.callPackage ./ptf {};
       target-syslibs = self.callPackage ./target-syslibs {};
       target-utils = self.callPackage ./target-utils {};

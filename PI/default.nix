@@ -3,6 +3,7 @@
 , autoreconfHook
 , readline
 , pkg-config
+, python3
 , protobuf
 , grpc
 , boost
@@ -10,15 +11,15 @@
 
 stdenv.mkDerivation (finalArgs: {
   pname = "PI";
-  version = "v0.1.4";
+  version = "v0.1.7";
   src = fetchFromGitHub {
     repo = "PI";
     owner = "p4lang";
     rev = "${finalArgs.version}";
-    hash = "sha256-5WxrhsvcZwA5cgTTQ2uc7/l1/33HY1dNa9O28Tzkptk=";
+    hash = "sha256-63UWcLBlfs39nl/sdB582HiimuObT+EumoQxLqIutwI=";
     fetchSubmodules = true;
   };
-  nativeBuildInputs = [ autoreconfHook pkg-config ];
+  nativeBuildInputs = [ autoreconfHook pkg-config python3 ];
   buildInputs = [ readline protobuf grpc boost ];
   enableParallelBuilding = true;
   configureFlags = [

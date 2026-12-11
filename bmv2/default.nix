@@ -17,12 +17,12 @@
 
 stdenv.mkDerivation (finalArgs: {
   pname = "bmv2";
-  version = "1.15.6";
+  version = "1.15.9";
   src = fetchFromGitHub {
     repo = "behavioral-model";
     owner = "p4lang";
     rev = "${finalArgs.version}";
-    hash = "sha256-jLdo5SNscVipMXDDgRkrHVl5ml491/uBpviBh0XqQ6g=";
+    hash = "sha256-uFZmfce2U9wnXKUZOfifxd71pvG7GH4uUtfQMArMUFo=";
   };
   configureFlags = [
     "--with-pi"

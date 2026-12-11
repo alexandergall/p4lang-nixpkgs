@@ -5,6 +5,7 @@
 , bmv2
 , ptf
 , p4runtime-py
+, p4runtime
 , cmake
 , python3
 , flex
@@ -81,13 +82,6 @@ let
     rev = "f8d7d77c06936315286eb55f8de22cd23c188571";
     sha256 = "19c7f248rkg302yrbl5x7irfyi6a9whbpf45wn4bn9fk0625qi5p";
   };
-  p4runtime = fetchFromGitHub {
-    repo = "p4runtime";
-    owner = "p4lang";
-    ## From CMakeLists.txt
-    rev = "ec4eb5ef70dbcbcbf2f8357a4b2b8c2f218845a5";
-    sha256 = "03xycmagalns7xwldw45z44wpcylj1wvjv5fnnzskkfchdq5wg3y";
-  };
   spdlog = fetchFromGitHub {
     repo = "spdlog";
     owner = "gabime";
@@ -104,12 +98,12 @@ let
   }) {}).bf-sde.v9_13_4;
   p4c = stdenv.mkDerivation (rec {
     pname = "p4c";
-    version = "1.2.5.17";
+    version = "1.2.5.20";
     src = fetchFromGitHub {
       repo = "p4c";
       owner = "p4lang";
-      rev = "d46d8242";
-      hash = "sha256-7jw8cky9EQT6uEwUebxA4DvBWCDJprXRKjBPOfIRHEo=";
+      rev = "54712f0";
+      hash = "sha256-V07iRwi0a8pSIh5V/h5Ptx63mj1rG75y+0sBVX4DQqQ=";
     };
 
     patches = [
@@ -138,7 +132,7 @@ let
         ## executable
         python3.pkgs.pyinstaller
       ] ++ lib.optionals lintChecks [ black isort ];
-    buildInputs = [ boost z3 abseil-cpp protobuf boehmgc libbacktrace ];
+    buildInputs = [ boost z3 abseil-cpp protobuf boehmgc libbacktrace p4runtime ];
     nativeCheckInputs = [
       ## For BMV2 tests
       bmv2
@@ -182,6 +176,8 @@ let
       (lib.cmakeBool "P4C_USE_PREINSTALLED_BDWGC" true)
       (lib.cmakeBool "USE_PREINSTALLED_Z3" true)
       (lib.cmakeBool "P4C_USE_PREINSTALLED_PROTOBUF" true)
+      (lib.cmakeBool "P4C_USE_PREINSTALLED_MULTIPRECISION" true)
+      (lib.cmakeBool "P4C_USE_PREINSTALLED_P4RUNTIME" true)
 
       ## The non-pre-installed branch of p4c_obtain_protobuf in
       ## cmake/Protobuf.cmake has the comment
@@ -191,12 +187,6 @@ let
       ## here. find_package() should discover this automatically,
       ## though.
       "-DProtobuf_INCLUDE_DIRS=${protobuf}/include"
-
-      ### Override CMake's FetchContent mechanism to use pre-declared
-      ### source repositories. This will make
-      ### FetchContent_MakeAvailable() skip the download. Ideally,
-      ### those should also have an optional "USE_PREINSTALLED".
-      "-DFETCHCONTENT_SOURCE_DIR_P4RUNTIME=${p4runtime}"
 
       ## We try to use the Nix packages for libbpf and bpftool instead
       ## of having CMake build it from source. This requires two
@@ -320,12 +310,6 @@ let
     pythonpath =  python3.withPackages (pkgs: with pkgs; [ jsonschema jsl ]);
     postInstall = ''
       wrapPythonPrograms
-    '' +
-
-    ## open-p4studio expects p4c to be called bf-p4c
-    lib.optionalString enableTofino
-    ''
-      ln -sr $out/bin/p4c $out/bin/bf-p4c
     '' +
 
     ## Create the "build" output containing the complete source +

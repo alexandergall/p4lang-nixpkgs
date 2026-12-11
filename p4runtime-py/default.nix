@@ -5,12 +5,12 @@
 
 python3.pkgs.buildPythonPackage rec {
   pname = "p4runtime-py";
-  version = "v1.5.0";
+  version = "v1.6.0";
   src = fetchFromGitHub {
     repo = "p4runtime";
     owner = "p4lang";
     rev = "${version}";
-    hash = "sha256-bGR19GCEXjMT2YTpAWwPZAij3y/RxVXVzYgItsYJla0=";
+    hash = "sha256-9V+5BQGoOcuDb+Cli/Frb5DSTOE46+10ifH3PjWgS98=";
   };
   pyproject = true;
   nativeBuildInputs = with python3.pkgs; [ setuptools-scm ];
